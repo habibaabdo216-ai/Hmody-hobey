@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>حكاية حبيبة وحمودي ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+:root{--pink:#e879a5;--deep:#a83e6c;--cream:#fff8f5;--ink:#583b4a}
+*{box-sizing:border-box}body{margin:0;font-family:'Cairo',sans-serif;color:var(--ink);background:radial-gradient(circle at top,#ffe0ec,transparent 42%),linear-gradient(135deg,#fff8f5,#fff0f6);min-height:100vh}
+button,input{font:inherit}.wrap{max-width:850px;margin:auto;padding:22px}
+.card{background:#ffffffd9;border:1px solid #f8cddd;border-radius:28px;padding:26px;box-shadow:0 14px 40px #b64b7620;margin:18px 0}
+.center{text-align:center}.heart{font-size:42px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.13)}}
+h1{font-size:clamp(30px,7vw,48px);margin:8px 0;color:var(--deep)}h2{color:var(--deep);margin-top:0}
+.sub{color:#936276}.btn{border:0;border-radius:999px;padding:11px 22px;background:linear-gradient(135deg,#ee91b5,#d85f91);color:white;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #d85f9133}
+input[type=password]{padding:12px;border:1px solid #efb9ce;border-radius:14px;width:min(230px,100%);text-align:center;outline:none}
+#site{display:none}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.tile{background:#fff1f6;border-radius:18px;padding:15px 8px;text-align:center}.num{font-size:clamp(23px,6vw,36px);font-weight:800;color:var(--deep);display:block}.unit{font-size:13px;color:#936276}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:16px;border:3px solid white;box-shadow:0 4px 15px #a83e6c20}
+.note{background:#fff3f7;border-right:4px solid #e879a5;border-radius:14px;padding:14px;margin:10px 0;line-height:1.9}
+textarea{width:100%;min-height:90px;border:1px solid #efc2d3;border-radius:14px;padding:12px;font:inherit}
+.small{font-size:13px;color:#987889}.hidden{display:none}
+@media(max-width:520px){.wrap{padding:12px}.card{padding:20px 16px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="card center" id="lock">
+ <div class="heart">💗</div>
+ <p class="sub">مساحة صغيرة لحكاية كبيرة</p>
+ <h1>حبيبة &amp; حمودي</h1>
+ <p>كل الحكايات الحلوة ليها بداية… وحكايتنا بدأت يوم 16 يونيو 2026 🌷</p>
+ <p><input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="اكتبي كلمة السر"></p>
+ <button class="btn" onclick="unlock()">افتح حكايتنا ❤️</button>
+ <p id="error" class="small" style="color:#b52f62"></p>
+ <p class="small">تلميح: يوم البداية بالأرقام</p>
+</section>
+<main id="site">
+ <section class="card center">
+  <div class="heart">💕</div><h1>حكاية حبيبة وحمودي</h1>
+  <p class="sub">من يوم 16/6/2026… ولسه أجمل الحكاية جاي</p>
+  <h2>عدّى على حكايتنا</h2>
+  <div class="grid">
+   <div class="tile"><span class="num" id="days">0</span><span class="unit">يوم</span></div>
+   <div class="tile"><span class="num" id="hours">0</span><span class="unit">ساعة</span></div>
+   <div class="tile"><span class="num" id="minutes">0</span><span class="unit">دقيقة</span></div>
+   <div class="tile"><span class="num" id="seconds">0</span><span class="unit">ثانية</span></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>💌 رسالة لحمودي</h2>
+  <div class="note">يا حمودي، يمكن الكلام مش هيقدر يوصف كل اللي جوايا، بس حابة أقولك إن وجودك في حكايتي له مكانة خاصة. يا رب تفضل أيامنا مليانة ضحك وراحة وذكريات حلوة، وتكون اللي جاي أجمل من كل اللي فات. ❤️</div>
+ </section>
+ <section class="card">
+  <h2>📸 ألبوم ذكرياتنا</h2>
+  <p class="small">اختاري الصور من موبايلك، وهتظهر هنا عند فتح الصفحة على نفس الجهاز.</p>
+  <input type="file" id="photos" accept="image/*" multiple>
+  <div class="gallery" id="gallery"></div>
+ </section>
+ <section class="card">
+  <h2>📝 كلام من القلب</h2>
+  <textarea id="myNote" placeholder="اكتبي هنا ذكرى أو رسالة تحبي تفضلي فاكرها..."></textarea>
+  <p><button class="btn" onclick="saveNote()">احفظي الرسالة</button></p>
+  <div id="savedNote" class="note hidden"></div>
+ </section>
+ <section class="card center">
+  <div class="heart">🌷</div><h2>لسه في حكايات كتير مستنيانا</h2>
+  <p>كل يوم جديد فرصة لذكرى أحلى… حبيبة وحمودي للأبد في أجمل دعوة. ❤️</p>
+  <p class="small">صُنع بحب خصيصًا لحكايتكم</p>
+ </section>
+</main>
+</div>
+<script>
+function unlock(){if(document.getElementById('pass').value==='1606'){document.getElementById('lock').style.display='none';document.getElementById('site').style.display='block';tick();setInterval(tick,1000);loadNote();}else{document.getElementById('error').textContent='الكلمة مش مظبوطة، جربي تاني 💗';}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function tick(){const start=new Date(2026,5,16,0,0,0);let diff=Math.max(0,Date.now()-start.getTime());let d=Math.floor(diff/86400000);let h=Math.floor(diff/3600000)%24;let m=Math.floor(diff/60000)%60;let s=Math.floor(diff/1000)%60;[['days',d],['hours',h],['minutes',m],['seconds',s]].forEach(([id,v])=>document.getElementById(id).textContent=v);}
+document.getElementById('photos').addEventListener('change',e=>{const box=document.getElementById('gallery');[...e.target.files].forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);img.alt='ذكرى';box.appendChild(img);});});
+function saveNote(){const v=document.getElementById('myNote').value;localStorage.setItem('habibaHamodyNote',v);loadNote();}
+function loadNote(){const v=localStorage.getItem('habibaHamodyNote');if(v){const el=document.getElementById('savedNote');el.textContent=v;el.classList.remove('hidden');document.getElementById('myNote').value=v;}}
+</script>
+</body></html>
